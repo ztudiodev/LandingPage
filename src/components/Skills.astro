@@ -1,0 +1,160 @@
+---
+const skills = [
+  {
+    category: "Programming Languages",
+    items: ["JavaScript", "TypeScript", "Python", "Java", "C#", "PHP"]
+  },
+  {
+    category: "Frontend Development",
+    items: ["React", "Vue.js", "Angular", "HTML5", "CSS3/SASS", "Tailwind CSS"]
+  },
+  {
+    category: "Backend Development",
+    items: ["Node.js", "Express", "Django", "Laravel", "Spring Boot", "ASP.NET"]
+  },
+  {
+    category: "Tools & Technologies",
+    items: ["Git", "Docker", "AWS", "CI/CD", "RESTful APIs", "GraphQL"]
+  }
+];
+---
+
+<section id="skills" class="section skills">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">My Skills</h2>
+      <div class="accent-bar"></div>
+    </div>
+    
+    <div class="skills-content">
+      {skills.map(skillGroup => (
+        <div class="skill-group">
+          <h3 class="skill-category">{skillGroup.category}</h3>
+          <div class="skill-items">
+            {skillGroup.items.map(skill => (
+              <div class="skill-item">
+                <span class="skill-name">{skill}</span>
+                <div class="skill-bar">
+                  <div class="skill-progress" style={`width: ${Math.floor(Math.random() * 31) + 70}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    background-color: white;
+  }
+  
+  .skills-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+  
+  .skill-group {
+    background-color: var(--color-gray-50);
+    border-radius: 8px;
+    padding: var(--space-4);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .skill-group:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .skill-category {
+    margin-bottom: var(--space-3);
+    color: var(--color-primary-dark);
+    font-size: 1.25rem;
+    position: relative;
+    display: inline-block;
+  }
+  
+  .skill-category::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--color-accent);
+    border-radius: 2px;
+  }
+  
+  .skill-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  
+  .skill-item {
+    margin-bottom: var(--space-2);
+  }
+  
+  .skill-name {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: 500;
+    color: var(--color-gray-700);
+  }
+  
+  .skill-bar {
+    height: 8px;
+    background-color: var(--color-gray-200);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  
+  .skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    border-radius: 4px;
+    width: 0;
+    animation: progressAnimation 1.5s ease-out forwards;
+  }
+  
+  @keyframes progressAnimation {
+    from { width: 0; }
+    to { width: var(--width, 80%); }
+  }
+  
+  /* Media queries */
+  @media (max-width: 992px) {
+    .skills-content {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+  }
+  
+  /* Animation trigger for skill bars on scroll */
+  .skill-group.animate .skill-progress {
+    animation: progressAnimation 1.5s ease-out forwards;
+  }
+</style>
+
+<script>
+  // Animate skill bars when they come into view
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  
+  document.querySelectorAll('.skill-group').forEach(group => {
+    observer.observe(group);
+  });
+</script>

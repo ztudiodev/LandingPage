@@ -1,0 +1,209 @@
+---
+import { useTranslations } from '../i18n/utils';
+
+const lang = Astro.url.pathname.split('/')[1] || 'en';
+const t = useTranslations(lang as 'en' | 'es');
+---
+
+<section id="about" class="section about">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">{t('about.title')}</h2>
+      <div class="accent-bar"></div>
+    </div>
+    
+    <div class="about-content">
+      <div class="about-image">
+        <div class="image-frame">
+          <img src="https://images.pexels.com/photos/4065899/pexels-photo-4065899.jpeg" alt="Juan Villadiego portrait" />
+        </div>
+      </div>
+      
+      <div class="about-text">
+        <h3>Juan Villadiego <span class="highlight">zDev</span></h3>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat augue vel massa fermentum, eu euismod tellus sagittis. Suspendisse potenti. Vestibulum varius ligula id arcu rutrum, ac faucibus nunc consectetur.
+        </p>
+        <p>
+          Nulla facilisi. Donec eget risus velit. Quisque sit amet molestie nibh. Nullam malesuada velit sed ex commodo, ac dapibus tortor congue. Cras accumsan, ante non rutrum facilisis, sapien ligula molestie nulla, in finibus dui ipsum a nunc.
+        </p>
+        <p>
+          Suspendisse potenti. Integer malesuada accumsan diam, non commodo nulla volutpat eu. Phasellus maximus, ligula in volutpat lacinia, nisi enim volutpat sem, ac scelerisque augue diam in risus.
+        </p>
+        
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-number">5+</span>
+            <span class="stat-label">{t('about.stats.experience')}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">{t('about.stats.projects')}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">20+</span>
+            <span class="stat-label">{t('about.stats.clients')}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background-color: var(--color-gray-50);
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-5);
+  }
+  
+  .section-title {
+    display: inline-block;
+    position: relative;
+    margin-bottom: var(--space-2);
+  }
+  
+  .accent-bar {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+  
+  .about-content {
+    display: flex;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  
+  .about-image {
+    flex: 1;
+  }
+  
+  .image-frame {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+  
+  .image-frame:hover {
+    transform: translateY(-10px);
+  }
+  
+  .image-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  
+  .image-frame:hover img {
+    transform: scale(1.05);
+  }
+  
+  .image-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom, 
+      rgba(0, 0, 0, 0) 0%, 
+      rgba(0, 119, 182, 0.2) 100%
+    );
+    z-index: 1;
+  }
+  
+  .about-text {
+    flex: 1.5;
+  }
+  
+  .about-text h3 {
+    margin-bottom: var(--space-3);
+    font-size: 1.75rem;
+  }
+  
+  .highlight {
+    color: var(--color-accent);
+  }
+  
+  .stats {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  
+  .stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: white;
+    border-radius: 8px;
+    padding: var(--space-3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--space-1);
+  }
+  
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--color-gray-600);
+  }
+  
+  /* Media queries */
+  @media (max-width: 992px) {
+    .about-content {
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    
+    .about-image, 
+    .about-text {
+      width: 100%;
+    }
+    
+    .image-frame {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .stats {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    
+    .stat {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+    
+    .stat-number {
+      margin-bottom: 0;
+      margin-right: var(--space-2);
+    }
+  }
+</style>

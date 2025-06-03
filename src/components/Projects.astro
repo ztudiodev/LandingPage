@@ -1,0 +1,188 @@
+---
+const projects = [
+  {
+    title: "E-commerce Platform",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat augue vel massa fermentum.",
+    image: "https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg",
+    tags: ["React", "Node.js", "MongoDB", "Redux"]
+  },
+  {
+    title: "Fintech Dashboard",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat augue vel massa fermentum.",
+    image: "https://images.pexels.com/photos/186461/pexels-photo-186461.jpeg",
+    tags: ["Vue.js", "Express", "PostgreSQL", "Chart.js"]
+  },
+  {
+    title: "Social Media App",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat augue vel massa fermentum.",
+    image: "https://images.pexels.com/photos/267350/pexels-photo-267350.jpeg",
+    tags: ["React Native", "Firebase", "Redux", "WebSockets"]
+  },
+  {
+    title: "Healthcare Platform",
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat augue vel massa fermentum.",
+    image: "https://images.pexels.com/photos/7711049/pexels-photo-7711049.jpeg",
+    tags: ["Angular", "Java", "Spring Boot", "MySQL"]
+  }
+];
+---
+
+<section id="projects" class="section projects">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">My Projects</h2>
+      <div class="accent-bar"></div>
+    </div>
+    
+    <div class="projects-grid">
+      {projects.map(project => (
+        <div class="project-card">
+          <div class="project-image">
+            <img src={project.image} alt={project.title} />
+            <div class="project-overlay">
+              <a href="#" class="project-link">View Project</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-title">{project.title}</h3>
+            <p class="project-description">{project.description}</p>
+            <div class="project-tags">
+              {project.tags.map(tag => (
+                <span class="project-tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    
+    <div class="projects-cta">
+      <a href="#" class="btn btn-primary">View All Projects</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects {
+    background-color: var(--color-gray-50);
+  }
+  
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  
+  .project-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  }
+  
+  .project-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+  }
+  
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .project-card:hover .project-image img {
+    transform: scale(1.1);
+  }
+  
+  .project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 119, 182, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .project-card:hover .project-overlay {
+    opacity: 1;
+  }
+  
+  .project-link {
+    color: white;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid white;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .project-link:hover {
+    background-color: white;
+    color: var(--color-primary);
+  }
+  
+  .project-info {
+    padding: var(--space-3);
+  }
+  
+  .project-title {
+    margin-bottom: var(--space-2);
+    font-size: 1.25rem;
+    color: var(--color-gray-900);
+  }
+  
+  .project-description {
+    color: var(--color-gray-600);
+    font-size: 0.875rem;
+    margin-bottom: var(--space-2);
+  }
+  
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  
+  .project-tag {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: var(--color-gray-100);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+  
+  .projects-cta {
+    text-align: center;
+    margin-top: var(--space-4);
+  }
+  
+  /* Media queries */
+  @media (max-width: 768px) {
+    .projects-grid {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

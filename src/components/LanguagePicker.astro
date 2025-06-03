@@ -1,0 +1,50 @@
+---
+import { languages } from '../i18n/ui';
+
+const url = Astro.url;
+const pathname = url.pathname;
+const currentLang = pathname.split('/')[1] || 'en';
+---
+
+<div class="language-picker">
+  {Object.entries(languages).map(([lang, label]) => {
+    const path = currentLang === 'en' ? 
+      (lang === 'en' ? pathname : `/${lang}${pathname}`) : 
+      (lang === 'en' ? pathname.replace(`/${currentLang}`, '') : pathname.replace(currentLang, lang));
+    
+    return (
+      <a 
+        href={path} 
+        class={`lang-link ${currentLang === lang ? 'active' : ''}`}
+      >
+        {label}
+      </a>
+    );
+  })}
+</div>
+
+<style>
+  .language-picker {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  
+  .lang-link {
+    padding: var(--space-1) var(--space-2);
+    border-radius: 4px;
+    font-size: 0.875rem;
+    color: var(--color-gray-600);
+    transition: all 0.3s ease;
+  }
+  
+  .lang-link:hover {
+    color: var(--color-primary);
+    background-color: var(--color-gray-100);
+  }
+  
+  .lang-link.active {
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+</style>
